@@ -72,3 +72,13 @@ h2 { color: var(--amarillo); text-shadow: 0 0 20px #ff9d0099; }
 .js #intro { display: flex; }
 #intro.fuera { opacity: 0; visibility: hidden; }
 @keyframes brillo { to { background-position: 100% 0; } }
+
+/* ===== Seguidores y muro ===== */
+#social { display: flex; justify-content: flex-end; align-items: center; gap: .8rem; padding: .5rem 1rem; background: var(--tinta); }
+#seguir { padding: .4rem 1.1rem; border: 0; border-radius: 99px; background: var(--amarillo); color: var(--tinta); font: 600 1rem Figtree, sans-serif; cursor: pointer; }
+button:disabled { opacity: .6; cursor: default; }
+#formulario { display: grid; gap: .8rem; justify-items: start; }
+#formulario input, #formulario textarea { width: 100%; padding: .8rem; font: inherit; border: 2px solid var(--amarillo); border-radius: 10px; }
+#comentarios { list-style: none; margin-top: 2rem; }
+#comentarios li { border-top: 2px dashed var(--amarillo); padding: .9rem 0; overflow-wrap: anywhere; }
+#comentarios strong { display: block; color: var(--amarillo); }

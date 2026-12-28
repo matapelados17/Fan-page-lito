@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- TEXTO: título de la pestaña -->
-  <title>Fan page de NOMBRE</title>
+  <title>Fan page de Álvaro Cortez</title>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
@@ -16,17 +16,22 @@
   <canvas id="chispas" aria-hidden="true"></canvas>
   <audio id="musica" src="audio/epica.mp3" loop></audio>
   <button id="sonido" aria-pressed="false">Activar música</button>
+  <div id="social">
+    <span>Seguidores: <b id="total">0</b></span>
+    <button id="seguir" disabled>Seguir</button>
+  </div>
   <nav>
     <a href="#inicio">Inicio</a>
     <a href="#sobre">Sobre</a>
     <a href="#galeria">Galería</a>
+    <a href="#muro">Muro</a>
   </nav>
 
   <header id="inicio" class="portada">
     <div>
       <!-- TEXTO: nombre y frase -->
-      <h1>NOMBRE</h1>
-      <p>Acá va una frase que identifique a esta persona.</p>
+      <h1>Álvaro Cortez</h1>
+      <p>Cara de niño, leyenda de Granada.</p>
       <a class="boton" href="#galeria">Ver fotos</a>
     </div>
     <!-- IMAGEN: img/portada.jpg -->
@@ -38,14 +43,17 @@
 
   <main>
     <section id="sobre" class="revelar">
-      <h2>Sobre NOMBRE</h2>
+      <h2>La leyenda de Álvaro</h2>
       <!-- TEXTO: biografía -->
-      <p>Escribí acá quién es, qué le gusta y por qué merece su propia fan page.</p>
+      <p>El 12 de febrero de 2006, Granada tembló: había nacido Álvaro Joel Cortez Delgado. Con 1.74 de puro poder y una cara de niño que engaña a cualquiera, forja su físico en el gimnasio, respeta a las mujeres como un caballero y se alimenta como los dioses: pollo frito en salsa de hongos. Pero ojo, broderes: cuenta la leyenda que el Chapulín Supremo nunca duerme.</p>
       <!-- TEXTO: datos curiosos -->
       <ul class="datos">
-        <li><strong>Comida favorita</strong> Escribir acá</li>
-        <li><strong>Canción favorita</strong> Escribir acá</li>
-        <li><strong>Frase típica</strong> Escribir acá</li>
+        <li><strong>Nació y vive en</strong> Granada</li>
+        <li><strong>Cumpleaños</strong> 12 de febrero</li>
+        <li><strong>Estatura</strong> 1.74 m</li>
+        <li><strong>Comida favorita</strong> Pollo frito en salsa de hongos</li>
+        <li><strong>Historial amoroso</strong> 1 pareja oficial y 3 casi algo</li>
+        <li><strong>Poder especial</strong> Chapulinear a los broderes</li>
       </ul>
     </section>
 
@@ -68,6 +76,17 @@
         </figure>
       </div>
     </section>
+
+    <section id="muro">
+      <h2>Muro de fans</h2>
+      <form id="formulario">
+        <input id="autor" placeholder="Tu nombre" aria-label="Tu nombre" maxlength="30" required>
+        <textarea id="mensaje" placeholder="Tu mensaje (menos de 100 caracteres)" aria-label="Tu mensaje" maxlength="99" required></textarea>
+        <button class="boton" disabled>Publicar</button>
+        <p id="estado" role="status">Falta conectar Firebase.</p>
+      </form>
+      <ul id="comentarios"></ul>
+    </section>
   </main>
 
   <footer>Hecho con cariño por TU NOMBRE</footer>
@@ -78,5 +97,6 @@
   </dialog>
 
   <script src="js/main.js"></script>
+  <script type="module" src="js/social.js"></script>
 </body>
 </html>
