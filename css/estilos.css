@@ -1,0 +1,74 @@
+/* Cambiá estos colores para cambiar toda la página */
+:root {
+  --fondo: #2438c7;
+  --papel: #fbfbff;
+  --tinta: #14163a;
+  --amarillo: #ffd23f;
+  --rosa: #ff7aa8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--fondo); color: var(--papel); font: 1.1rem/1.6 Figtree, sans-serif; overflow-x: hidden; }
+h1, h2 { font-family: "Bricolage Grotesque", sans-serif; line-height: 1; }
+h1 { font-size: clamp(3.5rem, 12vw, 9rem); color: var(--amarillo); overflow-wrap: anywhere; }
+h2 { font-size: clamp(2.2rem, 6vw, 4rem); margin-bottom: 1rem; }
+
+nav { position: sticky; top: 0; z-index: 5; display: flex; justify-content: center; gap: 2rem; padding: .8rem; background: var(--tinta); }
+nav a { color: var(--papel); text-decoration: none; font-weight: 600; }
+nav a:hover { color: var(--amarillo); }
+
+.portada, section { max-width: 1050px; margin: auto; padding: 4rem 1.5rem; }
+.portada { min-height: 85vh; display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center; }
+.boton { display: inline-block; margin-top: 1.5rem; padding: .8rem 1.6rem; background: var(--rosa); color: var(--tinta); border-radius: 99px; font-weight: 600; text-decoration: none; }
+
+.polaroid { background: var(--papel); color: var(--tinta); padding: .8rem .8rem 1rem; text-align: center; box-shadow: 8px 10px 0 var(--tinta); rotate: -3deg; transition: rotate .3s, scale .3s; }
+.polaroid:hover { rotate: 0deg; scale: 1.03; }
+.principal { animation: caer 1s ease-out; }
+.marco { position: relative; aspect-ratio: 4/5; background: #d9dcf2; display: grid; place-items: center; }
+.marco::before { content: "Falta " attr(data-falta); font-size: .9rem; }
+.marco img[hidden] { display: none; }
+.marco img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
+
+.datos { list-style: none; margin-top: 2rem; }
+.datos li { border-top: 2px dashed var(--amarillo); padding: .9rem 0; }
+.datos strong { display: block; color: var(--amarillo); }
+
+.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 2.5rem; margin-top: 2rem; }
+.galeria .polaroid:nth-child(even) { rotate: 3deg; }
+.galeria .polaroid:hover { rotate: 0deg; }
+
+footer { text-align: center; padding: 2rem; background: var(--tinta); }
+
+dialog { margin: auto; border: none; background: var(--papel); padding: .8rem; text-align: center; }
+dialog::backdrop { background: rgb(20 22 58 / .9); }
+dialog img { display: block; max-width: 85vw; max-height: 75vh; }
+dialog button { margin-top: .6rem; padding: .5rem 1.4rem; font: inherit; cursor: pointer; }
+
+.js .revelar { opacity: 0; translate: 0 40px; transition: opacity .7s, translate .7s; }
+.js .revelar.visible { opacity: 1; translate: 0 0; }
+
+@keyframes caer { from { opacity: 0; translate: 0 -80px; rotate: 10deg; } }
+
+@media (max-width: 700px) {
+  .portada { grid-template-columns: 1fr; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* ===== Tema épico ===== */
+:root { --fondo: #0d0524; --papel: #fff8e7; --tinta: #1c0b45; --amarillo: #ffc83d; --rosa: #ff3d81; }
+body { background: radial-gradient(ellipse at 50% 0, #4b1a99 0, var(--fondo) 65%) fixed, var(--fondo); }
+#chispas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
+h1 { background: linear-gradient(100deg, #ff9d00 20%, #fff3b0 40%, #ffc83d 60%, #ff3d81 80%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 25px #ff9d0088); animation: brillo 5s linear infinite alternate; }
+h2 { color: var(--amarillo); text-shadow: 0 0 20px #ff9d0099; }
+.polaroid { border: 3px solid var(--amarillo); box-shadow: 0 0 35px #ff3d8177; }
+.polaroid:hover { box-shadow: 0 0 60px #ffc83dcc; }
+.boton, #entrar, #sonido { background: linear-gradient(90deg, var(--amarillo), var(--rosa)); color: var(--tinta); border: 0; border-radius: 99px; font: 600 1.1rem Figtree, sans-serif; cursor: pointer; }
+#entrar { padding: 1rem 2.2rem; box-shadow: 0 0 40px #ff3d81; }
+#sonido { position: fixed; right: 1rem; bottom: 1rem; z-index: 6; padding: .6rem 1.1rem; font-size: .95rem; }
+#intro { display: none; position: fixed; inset: 0; z-index: 10; background: var(--fondo); flex-direction: column; justify-content: center; align-items: center; gap: 2rem; padding: 1.5rem; text-align: center; font-size: 1.5rem; transition: opacity .8s, visibility .8s; }
+.js #intro { display: flex; }
+#intro.fuera { opacity: 0; visibility: hidden; }
+@keyframes brillo { to { background-position: 100% 0; } }

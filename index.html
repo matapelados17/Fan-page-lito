@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- TEXTO: título de la pestaña -->
+  <title>Fan page de NOMBRE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div id="intro">
+    <p>Preparate para conocer a una leyenda</p>
+    <button id="entrar">Entrar con música</button>
+  </div>
+  <canvas id="chispas" aria-hidden="true"></canvas>
+  <audio id="musica" src="audio/epica.mp3" loop></audio>
+  <button id="sonido" aria-pressed="false">Activar música</button>
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#galeria">Galería</a>
+  </nav>
+
+  <header id="inicio" class="portada">
+    <div>
+      <!-- TEXTO: nombre y frase -->
+      <h1>NOMBRE</h1>
+      <p>Acá va una frase que identifique a esta persona.</p>
+      <a class="boton" href="#galeria">Ver fotos</a>
+    </div>
+    <!-- IMAGEN: img/portada.jpg -->
+    <figure class="polaroid principal">
+      <div class="marco" data-falta="img/portada.jpg"><img src="img/portada.jpg" alt="Foto principal"></div>
+      <figcaption>La leyenda en persona</figcaption>
+    </figure>
+  </header>
+
+  <main>
+    <section id="sobre" class="revelar">
+      <h2>Sobre NOMBRE</h2>
+      <!-- TEXTO: biografía -->
+      <p>Escribí acá quién es, qué le gusta y por qué merece su propia fan page.</p>
+      <!-- TEXTO: datos curiosos -->
+      <ul class="datos">
+        <li><strong>Comida favorita</strong> Escribir acá</li>
+        <li><strong>Canción favorita</strong> Escribir acá</li>
+        <li><strong>Frase típica</strong> Escribir acá</li>
+      </ul>
+    </section>
+
+    <section id="galeria" class="revelar">
+      <h2>Galería</h2>
+      <p>Tocá una foto para verla grande.</p>
+      <div class="galeria">
+        <!-- IMÁGENES: para agregar otra, copiá un bloque <figure> completo -->
+        <figure class="polaroid">
+          <div class="marco" data-falta="img/foto1.jpg"><img src="img/foto1.jpg" alt="Foto 1"></div>
+          <figcaption>Leyenda 1</figcaption>
+        </figure>
+        <figure class="polaroid">
+          <div class="marco" data-falta="img/foto2.jpg"><img src="img/foto2.jpg" alt="Foto 2"></div>
+          <figcaption>Leyenda 2</figcaption>
+        </figure>
+        <figure class="polaroid">
+          <div class="marco" data-falta="img/foto3.jpg"><img src="img/foto3.jpg" alt="Foto 3"></div>
+          <figcaption>Leyenda 3</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>Hecho con cariño por TU NOMBRE</footer>
+
+  <dialog id="visor">
+    <img alt="">
+    <form method="dialog"><button>Cerrar</button></form>
+  </dialog>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
